@@ -4,16 +4,10 @@ using SixLabors.ImageSharp.Formats;
 
 namespace ImageService.Services
 {
-    public class ImageStorageService
+    public class ImageStorageService(IWebHostEnvironment env, HttpClient httpClient)
     {
-        private readonly IWebHostEnvironment _env;
-        private readonly HttpClient _httpClient;
-
-        public ImageStorageService(IWebHostEnvironment env, HttpClient httpClient)
-        {
-            _env = env;
-            _httpClient = httpClient;
-        }
+        private readonly IWebHostEnvironment _env = env;
+        private readonly HttpClient _httpClient = httpClient;
 
         public async Task<(string contentType, string filePath)> DownloadAndSaveAsync(string url)
         {

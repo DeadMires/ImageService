@@ -5,16 +5,10 @@ using ImageService.Models;
 
 namespace ImageService.Services;
 
-public class ImageResizeService
+public class ImageResizeService(IWebHostEnvironment env, IOptions<ImageStorageOptions> options)
 {
-    private readonly IWebHostEnvironment _env;
-    private readonly ImageStorageOptions _options;
-
-    public ImageResizeService(IWebHostEnvironment env, IOptions<ImageStorageOptions> options)
-    {
-        _env = env;
-        _options = options.Value;
-    }
+    private readonly IWebHostEnvironment _env = env;
+    private readonly ImageStorageOptions _options = options.Value;
 
     public async Task CreatePreviewsAsync(string originalFilePath, string fileNameWithoutFolders)
     {
